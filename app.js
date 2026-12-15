@@ -131,7 +131,7 @@
   function card(e) {
     var a = link(e, 'card ' + e.kind);
     var top = el('div', 'card-top');
-    if (e.kind === 'away') top.appendChild(el('span', 'kindlabel', 'Away'));
+    if (e.kind === 'away') top.appendChild(el('span', 'kindlabel', e.label || 'Away'));
     top.appendChild(el('span', 'time', range(e)));
     if (e.flag) top.appendChild(el('span', 'badge', e.flag));
     a.appendChild(top);
@@ -149,6 +149,7 @@
     var a = link(e, 'routine');
     a.appendChild(el('span', 'time', e.start));
     a.appendChild(document.createTextNode(' ' + e.title));
+    if (e.flag) { a.appendChild(document.createTextNode(' ')); a.appendChild(el('span', 'badge', e.flag)); }
     if (e.detail) a.appendChild(el('em', null, e.detail));
     return a;
   }
